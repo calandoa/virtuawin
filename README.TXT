@@ -5,6 +5,15 @@
                   by Johan Piculell
                  <virtuawin@piculell.se>
 
+NEW FORK !
+=========
+Check below for official readme.
+
+
+
+
+OFFICIAL README:
+================
 
 Description
 --------------------------------------------------------------
