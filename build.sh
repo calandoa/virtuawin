@@ -15,7 +15,7 @@ MAKEFILE=
 while [ ".$1" != "." ]
 do
     if [ $1 = "-h" ] ; then
-        echo "usage: build [options]"
+        echo "usage: build.sh [options]"
         echo ""
         echo "Where options can be:-"
         echo "   -C   : Build clean."
@@ -33,7 +33,7 @@ do
         echo "   -u   : Build with UNICODE support."
         echo "   -vd  : Build with debug verbosity logging (large output)."
         echo ""
-        echo "If you change the build options used do a clean build (build -C) first."
+        echo "If you change the build options used do a clean build (build.sh -C) first."
         echo ""
         exit 1
     elif [ $1 = "-C" ] ; then
@@ -56,7 +56,7 @@ do
     elif [ $1 = "-vd" ] ; then
         OPTIONS="$OPTIONS vwVERBOSED=1"
     else
-        echo "Error: Unkown option $1, run build -h for help"
+        echo "Error: Unkown option $1, run build.sh -h for help"
         echo ""
         exit 1
     fi
@@ -66,15 +66,15 @@ done
 MAKE=make
 if [ ".$MAKEFILE" = "." ] ; then
     
-    # try to detect gcc, if found use it in preference
-    if [ "`type gcc | cut -b 1-6`" = "gcc is" ] ; then
-        MAKEFILE=Makefile
+    # try to detect cl, if found use it in preference
+    if [ "`type cl | cut -b 1-5`" = "cl is" ] ; then
+        MAKEFILE=win32v9.mak
+        MAKE=nmake
     fi
     if [ ".$MAKEFILE" = "." ] ; then
-        # failed to find gcc, try cl
-        if [ "`type cc | cut -b 1-5`" = "cl is" ] ; then
-            MAKEFILE=win32v6.mak
-            MAKE=nmake
+        # failed to find cl, try gcc
+        if [ "`type gcc | cut -b 1-6`" = "gcc is" ] ; then
+            MAKEFILE=Makefile
         fi
     fi
     if [ ".$MAKEFILE" = "." ] ; then
@@ -89,8 +89,19 @@ if [ ".$MAKEFILE" = "." ] ; then
         exit 1
     fi
 else
-    if [ "$MAKEFILE" = "win32v6" ] ; then
-        MAKE=nmake
+    case "$MAKEFILE" in
+        win32v*) MAKE=nmake ;;
+    esac
+fi
+
+# VirtuaWin is a 32 bit application (the win32v*.mak files link with
+# -machine:I386), a 64 bit cl gives pointer truncation errors and warnings.
+if [ "$MAKE" = "nmake" ] ; then
+    if cl 2>&1 | grep -q "for x64" ; then
+        echo "Error: cl is the 64 bit (x64) compiler, VirtuaWin must be built 32 bit."
+        echo "       Start the shell from an x86 environment (run vcvars32.bat first)"
+        echo "       so that the x86 cl is on the PATH."
+        exit 1
     fi
 fi
 

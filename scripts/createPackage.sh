@@ -54,7 +54,7 @@ if [ -z "$1" ] ; then
     exit -1
 fi
 if [ "$1" == "-TEST" ] ; then
-    if [ ! -r VirtuaWin.c ] ; then
+    if [ ! -r src/VirtuaWin.c ] ; then
         echo "Test Usage Error: must run script from the source directory"
         exit -1
     fi
@@ -89,7 +89,7 @@ echo Creating VirtuaWin package: $version - $file_ver
 #fi
 
 if [ -z "$ver_bno" ] ; then
-    ver_bno=`grep FILEVERSION VirtuaWin.rc | awk -F"," '{ print $4+1 }'`
+    ver_bno=`grep FILEVERSION src/VirtuaWin.rc | awk -F"," '{ print $4+1 }'`
 fi
 echo Build: $ver_bno
 
@@ -105,18 +105,18 @@ mkdir -p tmp/portable_unicode/modules
 mkdir -p tmp/portable_unicode/icons
 mkdir -p tmp/unicode
 
-cat Defines.h | ${SED} -e "s/vwVIRTUAWIN_NAME_VERSION _T(\"VirtuaWin v.*\")/vwVIRTUAWIN_NAME_VERSION _T(\"VirtuaWin v$version\")/" > Defines.h.tmp
-mv Defines.h.tmp Defines.h
-cat VirtuaWin.rc | ${SED} -e "s/^ FILEVERSION .*/ FILEVERSION ${ver_mjr},${ver_mnr},${ver_rev},${ver_bno}/" > VirtuaWin.rc.tmp
-cat VirtuaWin.rc.tmp | ${SED} -e "s/^ PRODUCTVERSION .*/ PRODUCTVERSION ${ver_mjr},${ver_mnr},${ver_rev},${ver_bno}/" > VirtuaWin.rc
-cat VirtuaWin.rc | ${SED} -e "s/ VALUE \"FileVersion\", \"[.0-9]*\\\\0\"/ VALUE \"FileVersion\", \"${ver_mjr}.${ver_mnr}.${ver_rev}.${ver_bno}\\\\0\"/" > VirtuaWin.rc.tmp
-cat VirtuaWin.rc.tmp | ${SED} -e "s/ VALUE \"ProductVersion\", \"[.0-9]*\\\\0\"/ VALUE \"ProductVersion\", \"${ver_mjr}.${ver_mnr}.${ver_rev}.${ver_bno}\\\\0\"/" > VirtuaWin.rc
-rm VirtuaWin.rc.tmp
-cat vwHook.rc | ${SED} -e "s/^ FILEVERSION .*/ FILEVERSION ${ver_mjr},${ver_mnr},${ver_rev},${ver_bno}/" > vwHook.rc.tmp
-cat vwHook.rc.tmp | ${SED} -e "s/^ PRODUCTVERSION .*/ PRODUCTVERSION ${ver_mjr},${ver_mnr},${ver_rev},${ver_bno}/" > vwHook.rc
-cat vwHook.rc | ${SED} -e "s/ VALUE \"FileVersion\", \"[.0-9]*\\\\0\"/ VALUE \"FileVersion\", \"${ver_mjr}.${ver_mnr}.${ver_rev}.${ver_bno}\\\\0\"/" > vwHook.rc.tmp
-cat vwHook.rc.tmp | ${SED} -e "s/ VALUE \"ProductVersion\", \"[.0-9]*\\\\0\"/ VALUE \"ProductVersion\", \"${ver_mjr}.${ver_mnr}.${ver_rev}.${ver_bno}\\\\0\"/" > vwHook.rc
-rm vwHook.rc.tmp
+cat src/Defines.h | ${SED} -e "s/vwVIRTUAWIN_NAME_VERSION _T(\"VirtuaWin v.*\")/vwVIRTUAWIN_NAME_VERSION _T(\"VirtuaWin v$version\")/" > src/Defines.h.tmp
+mv src/Defines.h.tmp src/Defines.h
+cat src/VirtuaWin.rc | ${SED} -e "s/^ FILEVERSION .*/ FILEVERSION ${ver_mjr},${ver_mnr},${ver_rev},${ver_bno}/" > src/VirtuaWin.rc.tmp
+cat src/VirtuaWin.rc.tmp | ${SED} -e "s/^ PRODUCTVERSION .*/ PRODUCTVERSION ${ver_mjr},${ver_mnr},${ver_rev},${ver_bno}/" > src/VirtuaWin.rc
+cat src/VirtuaWin.rc | ${SED} -e "s/ VALUE \"FileVersion\", \"[.0-9]*\\\\0\"/ VALUE \"FileVersion\", \"${ver_mjr}.${ver_mnr}.${ver_rev}.${ver_bno}\\\\0\"/" > src/VirtuaWin.rc.tmp
+cat src/VirtuaWin.rc.tmp | ${SED} -e "s/ VALUE \"ProductVersion\", \"[.0-9]*\\\\0\"/ VALUE \"ProductVersion\", \"${ver_mjr}.${ver_mnr}.${ver_rev}.${ver_bno}\\\\0\"/" > src/VirtuaWin.rc
+rm src/VirtuaWin.rc.tmp
+cat src/vwHook.rc | ${SED} -e "s/^ FILEVERSION .*/ FILEVERSION ${ver_mjr},${ver_mnr},${ver_rev},${ver_bno}/" > src/vwHook.rc.tmp
+cat src/vwHook.rc.tmp | ${SED} -e "s/^ PRODUCTVERSION .*/ PRODUCTVERSION ${ver_mjr},${ver_mnr},${ver_rev},${ver_bno}/" > src/vwHook.rc
+cat src/vwHook.rc | ${SED} -e "s/ VALUE \"FileVersion\", \"[.0-9]*\\\\0\"/ VALUE \"FileVersion\", \"${ver_mjr}.${ver_mnr}.${ver_rev}.${ver_bno}\\\\0\"/" > src/vwHook.rc.tmp
+cat src/vwHook.rc.tmp | ${SED} -e "s/ VALUE \"ProductVersion\", \"[.0-9]*\\\\0\"/ VALUE \"ProductVersion\", \"${ver_mjr}.${ver_mnr}.${ver_rev}.${ver_bno}\\\\0\"/" > src/vwHook.rc
+rm src/vwHook.rc.tmp
 cat Help/VirtuaWin_Overview.htm | ${SED} -e "s/VirtuaWin v[.0-9]* Help/VirtuaWin v${ver_mjr}.${ver_mnr} Help/" > Help/VirtuaWin_Overview.htm.tmp
 mv Help/VirtuaWin_Overview.htm.tmp Help/VirtuaWin_Overview.htm
 cat WinList/winlist.rc | ${SED} -e "s/^CAPTION \"WinList v.*\"/CAPTION \"WinList v$version\"/" > WinList/winlist.rc.tmp
@@ -124,7 +124,7 @@ mv WinList/winlist.rc.tmp WinList/winlist.rc
 cat scripts/virtuawin.iss | ${SED} -e "s/^AppVerName=VirtuaWin v.*/AppVerName=VirtuaWin v$version/" > scripts/virtuawin.iss.tmp
 mv scripts/virtuawin.iss.tmp scripts/virtuawin.iss
 $EDITOR HISTORY.TXT
-cp Defines.h Messages.h Module/
+cp src/Defines.h src/Messages.h Module/
 read -p "Compile source? [y/n] " -n 1
 echo
 if [ $REPLY == 'y' ] ; then
@@ -140,8 +140,8 @@ if [ $REPLY == 'y' ] ; then
     make -f Makefile
     cd ..
     echo copying standard
-    cp ./VirtuaWin.exe ./tmp/standard/
-    cp ./vwHook.dll ./tmp/standard/
+    cp ./build/VirtuaWin.exe ./tmp/standard/
+    cp ./build/vwHook.dll ./tmp/standard/
     cp ./Icons/1[0-9].ico ./tmp/standard/
     cp ./Icons/20.ico ./tmp/standard/
     cp ./WinList/WinList.exe ./tmp/standard/
@@ -153,8 +153,8 @@ if [ $REPLY == 'y' ] ; then
     cp ./scripts/virtuawin.iss ./tmp/standard/
     echo done standard
     echo copying portable
-    cp ./VirtuaWin.exe ./tmp/portable/
-    cp ./vwHook.dll ./tmp/portable/
+    cp ./build/VirtuaWin.exe ./tmp/portable/
+    cp ./build/vwHook.dll ./tmp/portable/
     cp ./Icons/1[0-9].ico ./tmp/portable/icons/
     cp ./Icons/20.ico ./tmp/portable/icons/
     cp ./WinList/WinList.exe ./tmp/portable/modules/
@@ -172,8 +172,8 @@ if [ $REPLY == 'y' ] ; then
     make -f Makefile vwUNICODE=1
     cd ..
     echo copying unicode
-    cp ./VirtuaWin.exe ./tmp/unicode/
-    cp ./vwHook.dll ./tmp/unicode/
+    cp ./build/VirtuaWin.exe ./tmp/unicode/
+    cp ./build/vwHook.dll ./tmp/unicode/
     cp ./Icons/1[0-9].ico ./tmp/unicode/
     cp ./Icons/20.ico ./tmp/unicode/
     cp ./WinList/WinList.exe ./tmp/unicode/
@@ -185,8 +185,8 @@ if [ $REPLY == 'y' ] ; then
     cat ./scripts/virtuawin.iss | sed -e "s/^AppVerName=VirtuaWin/AppVerName=VirtuaWin Unicode/" > ./tmp/unicode/virtuawin.iss
     echo done unicode
     echo copying portable_unicode
-    cp ./VirtuaWin.exe ./tmp/portable_unicode/
-    cp ./vwHook.dll ./tmp/portable_unicode/
+    cp ./build/VirtuaWin.exe ./tmp/portable_unicode/
+    cp ./build/vwHook.dll ./tmp/portable_unicode/
     cp ./Icons/1[0-9].ico ./tmp/portable_unicode/icons/
     cp ./Icons/20.ico ./tmp/portable_unicode/icons/
     cp ./WinList/WinList.exe ./tmp/portable_unicode/modules/

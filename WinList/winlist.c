@@ -28,8 +28,8 @@
 #include <tchar.h>
 
 #include "winlistres.h"
-#include "../Defines.h"
-#include "../Messages.h"
+#include "../src/Defines.h"
+#include "../src/Messages.h"
 
 #ifndef INVALID_FILE_ATTRIBUTES
 #define INVALID_FILE_ATTRIBUTES	((DWORD)-1)

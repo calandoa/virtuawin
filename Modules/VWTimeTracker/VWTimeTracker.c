@@ -32,7 +32,7 @@
 #include <stdio.h>
 #include <tchar.h>
 #include <time.h>
-#include "../../Messages.h"
+#include "../../src/Messages.h"
 #include "Resource.h"
 
 int initialised=0 ;

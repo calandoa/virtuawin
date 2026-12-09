@@ -9,7 +9,9 @@ NEW FORK !
 =========
 Check below for official readme.
 
-
+To build from MSYS/zsh after installing all MS build tools/SDK:
+. ./env_msvc.src
+./build.sh
 
 
 OFFICIAL README:
@@ -39,11 +41,12 @@ Files
 README.TXT      This file.
 HISTORY.TXT     Description of changes.
 COPYING.TXT     GNU General Public License Version 2.
-build           Build script for MINGW MSYS & Cygwin bash.
+build.sh        Build script for MINGW MSYS & Cygwin bash.
 build.bat       Build script for Microsoft cmd. 
 Makefile        Makefile for MINGW & Cygwin.
 win32v6.mak     Makefile for Microsoft MSVC v6.0.
-*.c *.h	        Source files.
+src/            Source files (*.c *.h *.rc).
+build/          Object files and build output (VirtuaWin.exe, vwHook.dll).
 
 
 Bugs

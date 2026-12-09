@@ -30,7 +30,7 @@
 #include <commctrl.h>
 
 #include "autoswitcherres.h"
-#include "../../Messages.h"
+#include "../../src/Messages.h"
 
 #define vwDESKTOP_MAX 20 // be careful with this one, size might change in Defines.h (VirtuaWin core source)
 

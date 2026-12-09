@@ -1,0 +1,79 @@
+# FOR ZSH !!!!
+
+vcvar="/c/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Auxiliary/Build/vcvars32.bat"
+
+while read -r line ; do 
+
+    if [[ $line != *=* ]] ; then
+        print $line 
+    else 
+        IFS='=' read -r name value <<< ${line}
+        [[ "$name" =~ ^[a-zA-Z_][a-zA-Z0-9_]*$ ]] || continue
+
+        case "$name" in
+            PATH|Path)
+                cp=$(cygpath -up $value)
+                path+=( ${(s.:.)cp} )
+                ;;
+            *)
+                export "$name=$value"
+                ;;
+        esac
+    fi
+done < <(
+    print Calling $vcvar "(will take a few seconds)..." >&2
+    cmd.exe //c "call $(cygpath -d $vcvar)  && set" | tr -d '\r'
+)
+
+
+
+
+#export Path='C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\VC\VCPackages;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TestWindow;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\MSBuild\Current\bin\Roslyn;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8.1 Tools\;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files (x86)\Windows Kits\10\bin\10.0.28000.0\\x86;C:\Program Files (x86)\Windows Kits\10\bin\\x86;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework\v4.0.30319;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\Tools\;C:\ProgramData\Oracle\Java\javapath;C:\windows\system32;C:\windows;C:\windows\System32\Wbem;C:\windows\System32\WindowsPowerShell\v1.0\;C:\windows\System32\OpenSSH\;C:\Program Files\SafeNet\Authentication\SAC\x64;C:\Program Files\SafeNet\Authentication\SAC\x32;C:\Program Files\Microsoft VS Code\bin\copilot-shim;C:\Program Files\dotnet\;C:\Users\az01912\AppData\Local\Microsoft\WindowsApps;C:\Users\az01912\.dotnet\tools;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\VC\Linux\bin\ConnectionManagerExe;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\vcpkg'
+# 
+# path+=( '/c/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x86' \
+# 
+#     '/c/Program Files (x86)/Windows Kits/10/bin/10.0.26100.0/x64')
+# 
+# export CommandPromptType='Native'
+# export DevEnvDir='C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\'
+# export ExtensionSdkDir='C:\Program Files (x86)\Microsoft SDKs\Windows Kits\10\ExtensionSDKs'
+# export EXTERNAL_INCLUDE='C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.52.37025\include;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.28000.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.28000.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.28000.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.28000.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.28000.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8.1\include\um'
+# export Framework40Version='v4.0'
+# export FrameworkDir='C:\Windows\Microsoft.NET\Framework\'
+# export FrameworkDir32='C:\Windows\Microsoft.NET\Framework\'
+# export FrameworkVersion='v4.0.30319'
+# export FrameworkVersion32='v4.0.30319'
+# export INCLUDE='C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.52.37025\include;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.28000.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.28000.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.28000.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.28000.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.28000.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8.1\include\um'
+# export LIB='C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.52.37025\lib\x86;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8.1\lib\um\x86;C:\Program Files (x86)\Windows Kits\10\lib\10.0.28000.0\ucrt\x86;C:\Program Files (x86)\Windows Kits\10\\lib\10.0.28000.0\\um\x86'
+# export LIBPATH='C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.52.37025\lib\x86;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.52.37025\lib\x86\store\references;C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.28000.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.28000.0;C:\Windows\Microsoft.NET\Framework\v4.0.30319'
+# export NETFXSDKDir='C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8.1\'
+# export Platform='x86'
+# export UCRTVersion='10.0.28000.0'
+# export UniversalCRTSdkDir='C:\Program Files (x86)\Windows Kits\10\'
+# export VCIDEInstallDir='C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\VC\'
+# export VCINSTALLDIR='C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\'
+# export VCPKG_ROOT='C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\vcpkg'
+# export VCToolsInstallDir='C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.52.37025\'
+# export VCToolsRedistDir='C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Redist\MSVC\14.52.37025\'
+# export VCToolsVersion='14.52.37025'
+# export VisualStudioVersion='18.0'
+# export VS180COMNTOOLS='C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\Tools\'
+# export VSCMD_ARG_app_plat='Desktop'
+# export VSCMD_ARG_HOST_ARCH='x86'
+# export VSCMD_ARG_TGT_ARCH='x86'
+# export VSCMD_VER='18.12.1'
+# export VSINSTALLDIR='C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\'
+# export VSSDK150INSTALL='C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VSSDK'
+# export VSSDKINSTALL='C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VSSDK'
+# export WindowsLibPath='C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.28000.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.28000.0'
+# export WindowsSdkBinPath='C:\Program Files (x86)\Windows Kits\10\bin\'
+# export WindowsSdkDir='C:\Program Files (x86)\Windows Kits\10\'
+# export WindowsSDKLibVersion='10.0.28000.0\'
+# export WindowsSdkVerBinPath='C:\Program Files (x86)\Windows Kits\10\bin\10.0.28000.0\'
+# export WindowsSDKVersion='10.0.28000.0\'
+# export WindowsSDK_ExecutablePath_x64='C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8.1 Tools\x64\'
+# export WindowsSDK_ExecutablePath_x86='C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8.1 Tools\'
+# export __DOTNET_ADD_32BIT='1'
+# export __DOTNET_PREFERRED_BITNESS='32'
+# export __VSCMD_PREINIT_PATH='C:\ProgramData\Oracle\Java\javapath;C:\windows\system32;C:\windows;C:\windows\System32\Wbem;C:\windows\System32\WindowsPowerShell\v1.0\;C:\windows\System32\OpenSSH\;C:\Program Files\SafeNet\Authentication\SAC\x64;C:\Program Files\SafeNet\Authentication\SAC\x32;C:\Program Files\Microsoft VS Code\bin\copilot-shim;C:\Program Files\dotnet\;C:\Users\az01912\AppData\Local\Microsoft\WindowsApps;C:\Users\az01912\.dotnet\tools'
+# 

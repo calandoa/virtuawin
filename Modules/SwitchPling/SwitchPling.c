@@ -9,7 +9,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <mmsystem.h>
-#include "../../Messages.h"
+#include "../../src/Messages.h"
 
 HINSTANCE hInst;   // Instance handle
 HWND hwndMain;	   // Main window handle

@@ -33,8 +33,8 @@
 #include <stdio.h>
 #include <tchar.h>
 #include <math.h>
-#include "../../Defines.h"
-#include "../../Messages.h"
+#include "../../src/Defines.h"
+#include "../../src/Messages.h"
 #include "Resource.h"
 
 int initialised=-1 ;

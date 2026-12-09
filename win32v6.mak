@@ -36,30 +36,37 @@ CUCDEFS = -DUNICODE -D_UNICODE
 CVDDEFS = -DvwLOG_VERBOSE
 !ENDIF
 
-SRC	= VirtuaWin.c DiskRoutines.c SetupDialog.c WinRuleDialog.c ModuleRoutines.c
-HEADERS = VirtuaWin.h Resource.h Messages.h \
-	  DiskRoutines.h Defines.h ConfigParameters.h vwCommands.def
-COFFS   = VirtuaWin.coff
-OBJRES  = VirtuaWin.res
+SRCDIR  = src
+OBJDIR  = build
 
-TARGET	= VirtuaWin.exe
-OBJS    = $(SRC:.c=.o)
+# create the output directory if it does not exist
+!IF [if not exist $(OBJDIR) mkdir $(OBJDIR)] == 0
+!ENDIF
 
-TARGETD	= VirtuaWinD.exe
-OBJSD   = $(SRC:.c=.od)
+HEADERS = $(SRCDIR)\VirtuaWin.h $(SRCDIR)\Resource.h $(SRCDIR)\Messages.h \
+	  $(SRCDIR)\DiskRoutines.h $(SRCDIR)\Defines.h $(SRCDIR)\ConfigParameters.h \
+	  $(SRCDIR)\vwCommands.def
+COFFS   = $(OBJDIR)\VirtuaWin.coff
+OBJRES  = $(OBJDIR)\VirtuaWin.res
 
-HOOKTGT = vwHook.dll
-HOOKSRC = vwHook.c
-HOOKOBJ = $(HOOKSRC:.c=.o)
-HOOKRES = vwHook.res
+TARGET	= $(OBJDIR)\VirtuaWin.exe
+OBJS    = $(OBJDIR)\VirtuaWin.o $(OBJDIR)\DiskRoutines.o $(OBJDIR)\SetupDialog.o \
+	  $(OBJDIR)\WinRuleDialog.o $(OBJDIR)\ModuleRoutines.o
+
+TARGETD	= $(OBJDIR)\VirtuaWinD.exe
+OBJSD   = $(OBJS:.o=.od)
+
+HOOKTGT = $(OBJDIR)\vwHook.dll
+HOOKOBJ = $(OBJDIR)\vwHook.o
+HOOKRES = $(OBJDIR)\vwHook.res
 
 .SUFFIXES: .rc .res .coff .c .o .od
-.c.o:
+{$(SRCDIR)}.c{$(OBJDIR)}.o:
 	$(CC) $(CFLAGS) $(CVDDEFS) $(CUCDEFS) -c $< -Fo$@
-.c.od:
+{$(SRCDIR)}.c{$(OBJDIR)}.od:
 	$(CC) $(CFLAGSD) $(CVDDEFS) $(CUCDEFS) -c $< -Fo$@
-.rc.res:	
-	$(RC) -v $(CUCDEFS) -i "$(TOOLSDIR)\include" -i "$(TOOLSDIR)\mfc\include" -fo $@ $*.rc 
+{$(SRCDIR)}.rc{$(OBJDIR)}.res:
+	$(RC) -v $(CUCDEFS) -i "$(TOOLSDIR)\include" -i "$(TOOLSDIR)\mfc\include" -i $(SRCDIR) -fo $@ $<
 
 all:    $(TARGET) $(HOOKTGT)
 
@@ -75,7 +82,7 @@ $(HOOKTGT): $(HOOKOBJ) $(HOOKRES)
 	$(LD) $(LDFLAGS) /dll /out:$@ $(HOOKOBJ) $(HOOKRES) $(LIBS)
 
 clean: 
-	- erase $(OBJS) $(OBJSD) $(OBJRES) $(HOOKRES) vc60.pch $(HOOKOBJ) vwHook.lib vwHook.exp
+	- erase $(OBJS) $(OBJSD) $(OBJRES) $(HOOKRES) vc60.pch $(HOOKOBJ) $(OBJDIR)\vwHook.lib $(OBJDIR)\vwHook.exp
 
 all_clean:   clean all
 
@@ -87,5 +94,5 @@ spotless: clean
 # Dependancies
 $(OBJS):  $(HEADERS)
 $(OBJSD): $(HEADERS)
-$(OBJRES):$(HEADERS) VirtuaWin.exe.manifest
+$(OBJRES):$(HEADERS) $(SRCDIR)\VirtuaWin.exe.manifest
 $(HOOKOBJ):$(HEADERS)

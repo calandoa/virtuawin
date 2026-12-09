@@ -61,30 +61,35 @@ ifeq ($(vwVERBOSED),1)
 CVDDEFS = -DvwLOG_VERBOSE
 endif
 
+SRCDIR  = src
+OBJDIR  = build
+
 SRC	= VirtuaWin.c DiskRoutines.c SetupDialog.c WinRuleDialog.c ModuleRoutines.c
-HEADERS = VirtuaWin.h Resource.h Messages.h \
-	  DiskRoutines.h Defines.h ConfigParameters.h vwCommands.def
-COFFS   = VirtuaWin.coff
+HEADERS = $(addprefix $(SRCDIR)/,VirtuaWin.h Resource.h Messages.h \
+	  DiskRoutines.h Defines.h ConfigParameters.h vwCommands.def)
+COFFS   = $(OBJDIR)/VirtuaWin.coff
 OBJRES  = VirtuaWin.res
 LIBS	= -lshell32 -luser32 -lgdi32 -ladvapi32 -lcomctl32
 
-TARGET	= VirtuaWin.exe
-OBJS    = $(SRC:.c=.o)
+TARGET	= $(OBJDIR)/VirtuaWin.exe
+OBJS    = $(addprefix $(OBJDIR)/,$(SRC:.c=.o))
 
-TARGETD	= VirtuaWinD.exe
-OBJSD   = $(SRC:.c=.od)
+TARGETD	= $(OBJDIR)/VirtuaWinD.exe
+OBJSD   = $(addprefix $(OBJDIR)/,$(SRC:.c=.od))
 
-HOOKTGT = vwHook.dll
+HOOKTGT = $(OBJDIR)/vwHook.dll
 HOOKSRC = vwHook.c
-HOOKOBJ = $(HOOKSRC:.c=.o)
-HOOKCFF = vwHook.coff
+HOOKOBJ = $(addprefix $(OBJDIR)/,$(HOOKSRC:.c=.o))
+HOOKCFF = $(OBJDIR)/vwHook.coff
 HOOKRES = vwHook.res
 
-.SUFFIXES: .rc .res .coff .c .o .od
-.c.o:
+$(OBJDIR)/%.o: $(SRCDIR)/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) $(CVDDEFS) $(CUCDEFS) -c -o $@ $<
-.c.od:
+$(OBJDIR)/%.od: $(SRCDIR)/%.c | $(OBJDIR)
 	$(CC) $(CFLAGSD) $(CVDDEFS) $(CUCDEFS) -c -o $@ $<
+
+$(OBJDIR):
+	mkdir -p $(OBJDIR)
 
 all:    $(TARGET) $(HOOKTGT)
 
@@ -97,11 +102,11 @@ $(TARGET): $(OBJS) $(COFFS)
 $(TARGETD): $(OBJSD) $(COFFS)
 	$(CC) $(LDFLAGSD) -o $(TARGETD) $(OBJSD) $(COFFS) $(LIBS)
 
-VirtuaWin.coff: VirtuaWin.rc
-	$(RC) $(CUCDEFS) --input-format rc --output-format coff -o $@ -i $<
+$(OBJDIR)/VirtuaWin.coff: $(SRCDIR)/VirtuaWin.rc | $(OBJDIR)
+	$(RC) $(CUCDEFS) -I $(SRCDIR) --input-format rc --output-format coff -o $@ -i $<
 
-$(HOOKCFF): vwHook.rc
-	$(RC) $(CUCDEFS) --input-format rc --output-format coff -o $@ -i $<
+$(HOOKCFF): $(SRCDIR)/vwHook.rc | $(OBJDIR)
+	$(RC) $(CUCDEFS) -I $(SRCDIR) --input-format rc --output-format coff -o $@ -i $<
 
 $(HOOKTGT): $(HOOKOBJ) $(HOOKCFF)
 	$(CC) $(DLLFLAGS) -o $(HOOKTGT) $(HOOKOBJ) $(HOOKCFF) $(LIBS)
@@ -121,5 +126,5 @@ spotless: clean
 # Dependancies
 $(OBJS):  $(HEADERS)
 $(OBJSD): $(HEADERS)
-$(COFFS): $(HEADERS) VirtuaWin.exe.manifest
+$(COFFS): $(HEADERS) $(SRCDIR)/VirtuaWin.exe.manifest
 $(HOOKOBJ):$(HEADERS)

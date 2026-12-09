@@ -31,7 +31,7 @@
 #include <commctrl.h>
 
 #include "assignerres.h"
-#include "../../Messages.h"
+#include "../../src/Messages.h"
 
 int initialised=0 ;
 HINSTANCE hInst;   // Instance handle
